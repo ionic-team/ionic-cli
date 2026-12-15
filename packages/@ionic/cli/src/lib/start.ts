@@ -115,7 +115,7 @@ export async function readStarterManifest(p: string): Promise<StarterManifest> {
 }
 
 export function getAdvertisement(): string {
-  const choices = [getAppflowAdvertisement, getAdvisoryAdvertisement, getEnterpriseAdvertisement];
+  const choices = [getAppflowAdvertisement, getAdvisoryAdvertisement];
   const idx = Math.floor(Math.random() * choices.length);
 
   return `${choices[idx]()}\n\n`;

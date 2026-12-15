@@ -135,19 +135,17 @@ export type HookContext = BaseHookContext & HookInput;
 
 export type HookFn = (ctx: HookContext) => Promise<void>;
 
-export type IntegrationName = 'capacitor' | 'cordova' | 'enterprise';
+export type IntegrationName = 'capacitor' | 'cordova';
 
 export interface ProjectIntegration {
   enabled?: boolean;
   root?: string;
 }
 
-  appId?: string;
-  orgId?: string;
-  keyId?: number;
-}
-
 export interface ProjectIntegrations {
+  cordova?: ProjectIntegration;
+  capacitor?: ProjectIntegration;
+}
 
 export interface Response<T extends object> extends APIResponseSuccess {
   data: T;

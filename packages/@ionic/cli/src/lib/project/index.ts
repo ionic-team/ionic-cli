@@ -702,8 +702,8 @@ export abstract class Project implements IProject {
 
   async createIntegration(name: 'capacitor'): Promise<CapacitorIntegration>;
   async createIntegration(name: 'cordova'): Promise<CordovaIntegration>;
-  async createIntegration(name: IntegrationName): Promise<CapacitorIntegration | CordovaIntegration | EnterpriseIntegration>;
-  async createIntegration(name: IntegrationName): Promise<CapacitorIntegration | CordovaIntegration | EnterpriseIntegration> {
+  async createIntegration(name: IntegrationName): Promise<CapacitorIntegration | CordovaIntegration>;
+  async createIntegration(name: IntegrationName): Promise<CapacitorIntegration | CordovaIntegration> {
     return BaseIntegration.createFromName({
       client: this.e.client,
       config: this.e.config,
