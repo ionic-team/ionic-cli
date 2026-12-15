@@ -153,21 +153,6 @@ function getAdvisoryAdvertisement(): string {
 `;
 }
 
-function getEnterpriseAdvertisement(): string {
-  return `
-  ──────────────────────────────────────────────────────────────────────
-
-      ${title('Ionic Enterprise')}, platform and solutions for teams by Ionic
-
-                  Powerful library of native APIs ${emoji('⚡️', '')}
-                 A supercharged platform for teams ${emoji('💪', '')}
-
-         ${emoji('         👉 ', 'Learn more:')} ${strong('https://ion.link/enterprise')} ${emoji(' 👈', '')}
-
-  ──────────────────────────────────────────────────────────────────────
-`;
-}
-
 export async function getStarterList(config: IConfig, tag = 'latest'): Promise<StarterList> {
   const { req } = await createRequest('GET', `${STARTER_BASE_URL}/${tag === 'latest' ? '' : `${tag}/`}starters.json`, config.getHTTPConfig());
 

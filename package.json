@@ -26,5 +26,8 @@
     "hooks": {
       "pre-commit": "lerna exec --concurrency 1 --stream -- lint-staged"
     }
+  },
+  "allowScripts": {
+    "husky@4.3.8": true
   }
 }

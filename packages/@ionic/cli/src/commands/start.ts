@@ -1171,9 +1171,6 @@ Use the ${input(
       `Explore the Ionic docs for components, tutorials, and more: ${strong(
         'https://ion.link/docs'
       )}`,
-      `Building an enterprise app? Ionic has Enterprise Support and Features: ${strong(
-        'https://ion.link/enterprise-edition'
-      )}`,
     ];
 
     if (linkConfirmed) {
