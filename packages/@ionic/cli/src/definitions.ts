@@ -22,7 +22,6 @@ import * as fs from 'fs';
 import type { Integration as CapacitorIntegration } from './lib/integrations/capacitor';
 import type { CapacitorConfig } from './lib/integrations/capacitor/config';
 import type { Integration as CordovaIntegration } from './lib/integrations/cordova';
-import type { Integration as EnterpriseIntegration } from './lib/integrations/enterprise';
 
 export {
   CommandLineInputs,
@@ -136,25 +135,16 @@ export type HookContext = BaseHookContext & HookInput;
 
 export type HookFn = (ctx: HookContext) => Promise<void>;
 
-export type IntegrationName = 'capacitor' | 'cordova' | 'enterprise';
+export type IntegrationName = 'capacitor' | 'cordova';
 
 export interface ProjectIntegration {
   enabled?: boolean;
   root?: string;
 }
 
-export interface EnterpriseProjectIntegration extends ProjectIntegration {
-  productKey?: string;
-  registries?: string[];
-  appId?: string;
-  orgId?: string;
-  keyId?: number;
-}
-
 export interface ProjectIntegrations {
   cordova?: ProjectIntegration;
   capacitor?: ProjectIntegration;
-  enterprise?: EnterpriseProjectIntegration;
 }
 
 export interface Response<T extends object> extends APIResponseSuccess {
@@ -370,7 +360,6 @@ export interface IProject {
   detected(): Promise<boolean>;
   createIntegration(name: 'capacitor'): Promise<CapacitorIntegration>;
   createIntegration(name: 'cordova'): Promise<CordovaIntegration>;
-  createIntegration(name: 'enterprise'): Promise<EnterpriseIntegration>;
   createIntegration(name: IntegrationName): Promise<IIntegration<ProjectIntegration>>;
   getIntegration(name: IntegrationName): Required<ProjectIntegration> | undefined;
   requireIntegration(name: IntegrationName): Required<ProjectIntegration>;

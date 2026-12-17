@@ -34,7 +34,7 @@ import {
 } from './definitions';
 import { AuthConnection } from './lib/oauth/auth';
 
-export const INTEGRATION_NAMES: IntegrationName[] = ['capacitor', 'cordova', 'enterprise'];
+export const INTEGRATION_NAMES: IntegrationName[] = ['capacitor', 'cordova'];
 
 export function isCommand(cmd: any): cmd is ICommand {
   return cmd && typeof cmd.run === 'function';

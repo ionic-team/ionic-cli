@@ -21,7 +21,6 @@ import { strong } from '../color';
 import { IntegrationNotFoundException } from '../errors';
 import type { Integration as CapacitorIntegration } from './capacitor';
 import type { Integration as CordovaIntegration } from './cordova';
-import type { Integration as EnterpriseIntegration } from './enterprise';
 
 export { INTEGRATION_NAMES } from '../../guards';
 
@@ -55,9 +54,8 @@ export abstract class BaseIntegration<T extends ProjectIntegration> implements I
 
   static async createFromName(deps: IntegrationDeps, name: 'capacitor'): Promise<CapacitorIntegration>;
   static async createFromName(deps: IntegrationDeps, name: 'cordova'): Promise<CordovaIntegration>;
-  static async createFromName(deps: IntegrationDeps, name: 'enterprise'): Promise<EnterpriseIntegration>;
-  static async createFromName(deps: IntegrationDeps, name: IntegrationName): Promise<CapacitorIntegration | CordovaIntegration | EnterpriseIntegration>;
-  static async createFromName(deps: IntegrationDeps, name: IntegrationName): Promise<CapacitorIntegration | CordovaIntegration | EnterpriseIntegration> {
+  static async createFromName(deps: IntegrationDeps, name: IntegrationName): Promise<CapacitorIntegration | CordovaIntegration>;
+  static async createFromName(deps: IntegrationDeps, name: IntegrationName): Promise<CapacitorIntegration | CordovaIntegration> {
     if (isIntegrationName(name)) {
       const { Integration } = await import(`./${name}`);
       return new Integration(deps);

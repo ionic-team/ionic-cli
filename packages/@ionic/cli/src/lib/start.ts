@@ -115,7 +115,7 @@ export async function readStarterManifest(p: string): Promise<StarterManifest> {
 }
 
 export function getAdvertisement(): string {
-  const choices = [getAppflowAdvertisement, getAdvisoryAdvertisement, getEnterpriseAdvertisement];
+  const choices = [getAppflowAdvertisement, getAdvisoryAdvertisement];
   const idx = Math.floor(Math.random() * choices.length);
 
   return `${choices[idx]()}\n\n`;
@@ -150,21 +150,6 @@ function getAdvisoryAdvertisement(): string {
                ${emoji('         👉 ', 'Learn more:')} ${strong('https://ion.link/advisory')} ${emoji(' 👈', '')}
 
   ──────────────────────────────────────────────────────────────────────────────
-`;
-}
-
-function getEnterpriseAdvertisement(): string {
-  return `
-  ──────────────────────────────────────────────────────────────────────
-
-      ${title('Ionic Enterprise')}, platform and solutions for teams by Ionic
-
-                  Powerful library of native APIs ${emoji('⚡️', '')}
-                 A supercharged platform for teams ${emoji('💪', '')}
-
-         ${emoji('         👉 ', 'Learn more:')} ${strong('https://ion.link/enterprise')} ${emoji(' 👈', '')}
-
-  ──────────────────────────────────────────────────────────────────────
 `;
 }
 

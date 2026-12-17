@@ -195,5 +195,10 @@ export function computeBroadcastAddress(address: string, netmask: string): strin
   const ip = address + '/' + netmask;
   const block = new Netmask(ip);
 
-  return block.broadcast;
+  // Temporary Nonsense just to get this building again
+  if (typeof (block.broadcast) === 'string') {
+    return block.broadcast;
+  } else {
+    return "";
+  }
 }

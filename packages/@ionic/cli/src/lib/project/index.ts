@@ -17,7 +17,6 @@ import { BaseIntegration } from '../integrations';
 import { Color } from '../utils/color';
 import type { Integration as CapacitorIntegration } from '../integrations/capacitor';
 import type { Integration as CordovaIntegration } from '../integrations/cordova';
-import type { Integration as EnterpriseIntegration } from '../integrations/enterprise';
 
 const debug = Debug('ionic:lib:project');
 
@@ -703,9 +702,8 @@ export abstract class Project implements IProject {
 
   async createIntegration(name: 'capacitor'): Promise<CapacitorIntegration>;
   async createIntegration(name: 'cordova'): Promise<CordovaIntegration>;
-  async createIntegration(name: 'enterprise'): Promise<EnterpriseIntegration>;
-  async createIntegration(name: IntegrationName): Promise<CapacitorIntegration | CordovaIntegration | EnterpriseIntegration>;
-  async createIntegration(name: IntegrationName): Promise<CapacitorIntegration | CordovaIntegration | EnterpriseIntegration> {
+  async createIntegration(name: IntegrationName): Promise<CapacitorIntegration | CordovaIntegration>;
+  async createIntegration(name: IntegrationName): Promise<CapacitorIntegration | CordovaIntegration> {
     return BaseIntegration.createFromName({
       client: this.e.client,
       config: this.e.config,
